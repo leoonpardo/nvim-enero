@@ -1,0 +1,62 @@
+vim.o.guifont = "JetBrainsMono Nerd Font:h18:b"
+ -- Cambia automáticamente al directorio del archivo actual
+vim.o.background = "light"
+vim.cmd("colorscheme retrobox")
+require('buscar')
+require('toggle')
+require('fzfConf')
+require("flashx")
+require('basicSetup')
+require('autocomplete')
+require('gitpro')
+require('lineFlash')
+require('neotree')
+require('git_net')
+require('packer').startup(function(use)
+  use 'wbthomason/packer.nvim'
+use {
+  "Tsuzat/NeoSolarized.nvim",
+  requires = { "nvim-lua/plenary.nvim" }
+}
+  -- Ejemplo de plugin
+  use 'nvim-lua/plenary.nvim'
+  use({
+  "folke/flash.nvim",
+  config = function()
+    require("flash").setup({
+      mappings = false, -- Desactiva mapeos globales
+      modes = {
+        char = {
+          enabled = false, -- Esto evita que 't', 'f', etc. activen flash
+        },
+      },
+    })
+  end,
+})
+use({
+  "L3MON4D3/LuaSnip", -- motor de snippets moderno
+  requires = { "rafamadriz/friendly-snippets" }, -- colección gigante de snippets
+  config = function()
+    -- Carga los snippets estilo VSCode (como los de HTML)
+    require("luasnip.loaders.from_vscode").lazy_load()
+  end,
+})
+  use 'saadparwaiz1/cmp_luasnip'
+  use 'hrsh7th/nvim-cmp'
+  use 'hrsh7th/cmp-buffer'
+ -- Explorador de archivos
+    use {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    requires = {
+      "nvim-lua/plenary.nvim",
+      "nvim-tree/nvim-web-devicons", -- opcional, para íconos bonitos
+      "MunifTanjim/nui.nvim",
+    }
+  }
+    -- FZF con Lua
+  use {
+    "ibhagwan/fzf-lua",
+    requires = { "nvim-tree/nvim-web-devicons" }
+  }
+end)
