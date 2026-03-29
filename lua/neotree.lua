@@ -1,5 +1,6 @@
-vim.keymap.set('n', 't', function()
+vim.keymap.set('n', 'kt', function()
   vim.fn.setreg('+', vim.fn.expand('%:p:h'))
+  print('ruta copiada')
 end, { desc = "Copiar carpeta del buffer actual" })
 
 -- Configuración básica de Neo-tree
@@ -227,3 +228,4 @@ vim.api.nvim_create_autocmd("FileType", {
 --neo-tree - context : 
 --vim.keymap.set("n", "s", function() -> create git jon - add path
 --vim.keymap.set("n", "z", function() -> add file git
+--:Neotree filesystem reveal -> refresh neo-tree

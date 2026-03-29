@@ -1,6 +1,4 @@
 vim.opt.foldmethod = 'indent'
-vim.opt.number = true
-vim.opt.relativenumber = true
 vim.opt.fillchars = "fold: "
 vim.opt.foldtext = "getline(v:foldstart)"
 vim.opt.wrap = false

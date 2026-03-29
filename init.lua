@@ -1,7 +1,6 @@
 vim.o.guifont = "JetBrainsMono Nerd Font:h18:b"
  -- Cambia automáticamente al directorio del archivo actual
-vim.o.background = "light"
-vim.cmd("colorscheme retrobox")
+vim.cmd("colorscheme slate")
 require('buscar')
 require('toggle')
 require('fzfConf')
@@ -9,9 +8,9 @@ require("flashx")
 require('basicSetup')
 require('autocomplete')
 require('gitpro')
-require('lineFlash')
 require('neotree')
 require('git_net')
+require('lineFlash')
 require('packer').startup(function(use)
   use 'wbthomason/packer.nvim'
 use {
